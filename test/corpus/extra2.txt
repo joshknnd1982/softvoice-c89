@@ -1,0 +1,7 @@
+{tempo 120}**DOH5 ****REY5 *MIY5 **FAA5.
+{f0style sing}{tempo 90}{c4}**LAA5 {e4}**LAA5 {g4}****LAA5.
+{f0style sing}{c4}LAA5 {f0style monotone}LAA5 {f0range 300}LAA5.
+{f0style random}HEH5LOW {f0range 50}WER5LD {f0style style2}AXGEH5N.
+{f0style sing}{tempo 10}*LAA5 {tempo 400}***LAA5 **LAA5.
+{tempo 60}*****HHAH5 ****MM **HHMM.
+**WAH5N TUW5 ***THRIY5, *FOH5R.

@@ -1,0 +1,680 @@
+[
+ {
+  "name": "sv_tr_dict_start",
+  "type": "u16",
+  "off": "0010",
+  "stride": 4,
+  "count": 28,
+  "per_line": 14,
+  "comment": "start of the rules in each dictionary segment: A..Z, digits, others (offset words of far pointers)"
+ },
+ {
+  "name": "sv_tr_vowels",
+  "type": "chars",
+  "off": "0080",
+  "count": 36,
+  "comment": "auto-stress vowels, 18 two-letter phonemes (IX AX only with SV_TR_STRESS_ALL)"
+ },
+ {
+  "name": "sv_tr_cls",
+  "type": "u16",
+  "off": "00A4",
+  "count": 256,
+  "per_line": 12,
+  "comment": "character classes: low byte C_* (sv_tran.c), high byte rule-pattern classes"
+ },
+ {
+  "name": "sv_tr_rule_start",
+  "type": "u16",
+  "off": "02A6",
+  "stride": 4,
+  "count": 28,
+  "per_line": 14,
+  "comment": "start of the letter-to-sound rules for A..Z, (26 unused), others (second word of 4-byte records)"
+ },
+ {
+  "name": "sv_tr_num_pat",
+  "type": "strptr",
+  "off": "0316",
+  "count": 17,
+  "comment": "number patterns, in num_patterns[] order (first word of 8-byte records)",
+  "stride": 8,
+  "SV_OCT95": {
+   "off": "0516"
+  }
+ },
+ {
+  "name": "sv_tr_scale",
+  "type": "strptr",
+  "off": "03A8",
+  "count": 20,
+  "comment": "scale words by comma count 1..20 (20 repeats 17, as in the original)",
+  "first": 1,
+  "SV_OCT95": {
+   "off": "05A8"
+  }
+ },
+ {
+  "name": "sv_tr_ones",
+  "type": "strptr",
+  "off": "03D4",
+  "count": 20,
+  "comment": "zero .. nineteen",
+  "SV_OCT95": {
+   "off": "05D4"
+  }
+ },
+ {
+  "name": "sv_tr_tens",
+  "type": "strptr",
+  "off": "0400",
+  "count": 8,
+  "comment": "twenty .. ninety, stressed",
+  "first": 2,
+  "SV_OCT95": {
+   "off": "0600"
+  }
+ },
+ {
+  "name": "sv_tr_tens2",
+  "type": "strptr",
+  "off": "0410",
+  "count": 10,
+  "comment": "\"oh\", (ten), twenty .. ninety, unstressed: times, dates, years",
+  "SV_OCT95": {
+   "off": "0610"
+  }
+ },
+ {
+  "name": "sv_tr_ctype",
+  "type": "u8",
+  "off": "0483",
+  "count": 256,
+  "per_line": 16,
+  "comment": "C run-time _ctype+1: 1 upper, 2 lower, 4 digit, 8 space, 0x10 punct, 0x20 control, 0x40 blank, 0x80 hex",
+  "SV_OCT95": {
+   "off": "0643"
+  }
+ },
+ {
+  "name": "sv_tr_ctype_high",
+  "type": "u8",
+  "off": "0425",
+  "first": 162,
+  "count": 86,
+  "per_line": 16,
+  "patch": {
+   "A3": "FF",
+   "A5": "FF",
+   "A8": "04",
+   "AD": "01"
+  },
+  "comment": "_ctype indexed by a sign-extended char >= 0x80 reads the bytes below it (number tables, C run-time data; patch: bytes the run-time start-up sets). Range: the high characters the input keeps, all 128 with user dictionaries",
+  "SV_OCT95": {
+   "off": "05C3",
+   "first": 128,
+   "count": 128,
+   "patch": {
+    "E3": "FF",
+    "E5": "FF",
+    "E8": "04",
+    "ED": "01"
+   }
+  }
+ },
+ {
+  "name": "sv_tr_cls_high",
+  "type": "u8",
+  "off": "0000",
+  "stride": 2,
+  "first": 174,
+  "count": 79,
+  "per_line": 16,
+  "only": "SV_OCT95",
+  "comment": "class byte for a sign-extended char 0xAE..0xFC (user dictionary lookup): DS:0000..009C, the dictionary start and vowel tables (odd 0xB7..0xED: selector words the loader fills in, here the file's FFFF); 0x80..0xAD read below DGROUP (0 here)"
+ },
+ {
+  "name": "sv_tr_spell",
+  "type": "strptr",
+  "off": "0396",
+  "stride": 4,
+  "first": 32,
+  "count": 95,
+  "from": "SV_OCT95",
+  "comment": "name of each character 0x20..0x7E, October table {word, length}, in every build (the text is upper-cased: a..z unused)"
+ },
+ {
+  "name": "sv_tr_s_dot",
+  "type": "str",
+  "off": "0A9A",
+  "from": "SV_OCT95",
+  "comment": "spelling: \".\" before a non-space"
+ },
+ {
+  "name": "sv_tr_s_stop",
+  "type": "str",
+  "off": "088E",
+  "from": "SV_OCT95",
+  "comment": "spelling: \"?\" at the end"
+ },
+ {
+  "name": "sv_tr_s_qmark",
+  "type": "str",
+  "off": "0586",
+  "only": "SV_JUL95",
+  "comment": "\"?\" kept as \"?\" (rising end)",
+  "SV_OCT95": {
+   "off": "07C8"
+  }
+ },
+ {
+  "name": "sv_tr_num_chars",
+  "type": "str",
+  "off": "0626",
+  "comment": "characters a number token may contain",
+  "SV_JUL95": {
+   "off": "0628"
+  },
+  "SV_OCT95": {
+   "off": "0B40"
+  }
+ },
+ {
+  "name": "sv_tr_p_letter",
+  "type": "str",
+  "off": "063C",
+  "comment": "number token pattern, one string per character class: letter or other, digit, ( ) - . , $ % / :",
+  "SV_JUL95": {
+   "off": "063E"
+  },
+  "SV_OCT95": {
+   "off": "0B56"
+  }
+ },
+ {
+  "name": "sv_tr_p_digit",
+  "type": "str",
+  "off": "063E",
+  "SV_JUL95": {
+   "off": "0640"
+  },
+  "SV_OCT95": {
+   "off": "0B58"
+  }
+ },
+ {
+  "name": "sv_tr_p_lparen",
+  "type": "str",
+  "off": "0640",
+  "SV_JUL95": {
+   "off": "0642"
+  },
+  "SV_OCT95": {
+   "off": "0B5A"
+  }
+ },
+ {
+  "name": "sv_tr_p_rparen",
+  "type": "str",
+  "off": "0642",
+  "SV_JUL95": {
+   "off": "0644"
+  },
+  "SV_OCT95": {
+   "off": "0B5C"
+  }
+ },
+ {
+  "name": "sv_tr_p_dash",
+  "type": "str",
+  "off": "0644",
+  "SV_JUL95": {
+   "off": "0646"
+  },
+  "SV_OCT95": {
+   "off": "0B5E"
+  }
+ },
+ {
+  "name": "sv_tr_p_point",
+  "type": "str",
+  "off": "0646",
+  "SV_JUL95": {
+   "off": "0648"
+  },
+  "SV_OCT95": {
+   "off": "0B60"
+  }
+ },
+ {
+  "name": "sv_tr_p_comma",
+  "type": "str",
+  "off": "0648",
+  "comment": "also the pause in phone numbers",
+  "SV_JUL95": {
+   "off": "064A"
+  },
+  "SV_OCT95": {
+   "off": "0B62"
+  }
+ },
+ {
+  "name": "sv_tr_p_dollar",
+  "type": "str",
+  "off": "064A",
+  "SV_JUL95": {
+   "off": "064C"
+  },
+  "SV_OCT95": {
+   "off": "0B64"
+  }
+ },
+ {
+  "name": "sv_tr_p_percent",
+  "type": "str",
+  "off": "064C",
+  "SV_JUL95": {
+   "off": "064E"
+  },
+  "SV_OCT95": {
+   "off": "0B66"
+  }
+ },
+ {
+  "name": "sv_tr_p_slash",
+  "type": "str",
+  "off": "064E",
+  "SV_JUL95": {
+   "off": "0650"
+  },
+  "SV_OCT95": {
+   "off": "0B68"
+  }
+ },
+ {
+  "name": "sv_tr_p_colon",
+  "type": "str",
+  "off": "0650",
+  "SV_JUL95": {
+   "off": "0652"
+  },
+  "SV_OCT95": {
+   "off": "0B6A"
+  }
+ },
+ {
+  "name": "sv_tr_s_hundred",
+  "type": "str",
+  "off": "0656",
+  "SV_JUL95": {
+   "off": "0658"
+  },
+  "SV_OCT95": {
+   "off": "0B70"
+  }
+ },
+ {
+  "name": "sv_tr_s_zero",
+  "type": "str",
+  "off": "0662",
+  "SV_JUL95": {
+   "off": "0664"
+  },
+  "SV_OCT95": {
+   "off": "0B7C"
+  }
+ },
+ {
+  "name": "sv_tr_s_pause",
+  "type": "str",
+  "off": "066C",
+  "SV_JUL95": {
+   "off": "066E"
+  },
+  "SV_OCT95": {
+   "off": "0B86"
+  }
+ },
+ {
+  "name": "sv_tr_s_dollar",
+  "type": "str",
+  "off": "0670",
+  "SV_JUL95": {
+   "off": "0672"
+  },
+  "SV_OCT95": {
+   "off": "0B8A"
+  }
+ },
+ {
+  "name": "sv_tr_s_dollars",
+  "type": "str",
+  "off": "067A",
+  "SV_JUL95": {
+   "off": "067C"
+  },
+  "SV_OCT95": {
+   "off": "0B94"
+  }
+ },
+ {
+  "name": "sv_tr_s_and",
+  "type": "str",
+  "off": "0684",
+  "SV_JUL95": {
+   "off": "0686"
+  },
+  "SV_OCT95": {
+   "off": "0B9E"
+  }
+ },
+ {
+  "name": "sv_tr_s_cent",
+  "type": "str",
+  "off": "068A",
+  "SV_JUL95": {
+   "off": "068C"
+  },
+  "SV_OCT95": {
+   "off": "0BA4"
+  }
+ },
+ {
+  "name": "sv_tr_s_cents",
+  "type": "str",
+  "off": "0692",
+  "SV_JUL95": {
+   "off": "0694"
+  },
+  "SV_OCT95": {
+   "off": "0BAC"
+  }
+ },
+ {
+  "name": "sv_tr_s_point",
+  "type": "str",
+  "off": "069C",
+  "SV_JUL95": {
+   "off": "069E"
+  },
+  "SV_OCT95": {
+   "off": "0A92"
+  }
+ },
+ {
+  "name": "sv_tr_s_million",
+  "type": "str",
+  "off": "06A4",
+  "SV_JUL95": {
+   "off": "06A6"
+  },
+  "SV_OCT95": {
+   "off": "0BB6"
+  }
+ },
+ {
+  "name": "sv_tr_s_billion",
+  "type": "str",
+  "off": "06AE",
+  "SV_JUL95": {
+   "off": "06B0"
+  },
+  "SV_OCT95": {
+   "off": "0BC0"
+  }
+ },
+ {
+  "name": "sv_tr_s_trillion",
+  "type": "str",
+  "off": "06B8",
+  "SV_JUL95": {
+   "off": "06BA"
+  },
+  "SV_OCT95": {
+   "off": "0BCA"
+  }
+ },
+ {
+  "name": "sv_tr_s_quadrillion",
+  "type": "str",
+  "off": "06C4",
+  "SV_JUL95": {
+   "off": "06C6"
+  },
+  "SV_OCT95": {
+   "off": "0BD6"
+  }
+ },
+ {
+  "name": "sv_tr_s_percent",
+  "type": "str",
+  "off": "06D4",
+  "SV_JUL95": {
+   "off": "06D6"
+  },
+  "SV_OCT95": {
+   "off": "0816"
+  }
+ },
+ {
+  "name": "sv_tr_s_oh",
+  "type": "str",
+  "off": "0706",
+  "SV_JUL95": {
+   "off": "0708"
+  },
+  "SV_OCT95": {
+   "off": "0C0C"
+  }
+ },
+ {
+  "name": "sv_tr_s_oclock",
+  "type": "str",
+  "off": "070C",
+  "SV_JUL95": {
+   "off": "070E"
+  },
+  "SV_OCT95": {
+   "off": "0C12"
+  }
+ },
+ {
+  "name": "sv_tr_s_hour",
+  "type": "str",
+  "off": "0716",
+  "SV_JUL95": {
+   "off": "0718"
+  },
+  "SV_OCT95": {
+   "off": "0C1C"
+  }
+ },
+ {
+  "name": "sv_tr_s_unit_one",
+  "type": "str",
+  "off": "071C",
+  "SV_JUL95": {
+   "off": "071E"
+  },
+  "SV_OCT95": {
+   "off": "0C22"
+  }
+ },
+ {
+  "name": "sv_tr_s_unit_z",
+  "type": "str",
+  "off": "0720",
+  "SV_JUL95": {
+   "off": "0722"
+  },
+  "SV_OCT95": {
+   "off": "0C26"
+  }
+ },
+ {
+  "name": "sv_tr_s_minute",
+  "type": "str",
+  "off": "0724",
+  "SV_JUL95": {
+   "off": "0726"
+  },
+  "SV_OCT95": {
+   "off": "0C2A"
+  }
+ },
+ {
+  "name": "sv_tr_s_unit_s",
+  "type": "str",
+  "off": "072E",
+  "SV_JUL95": {
+   "off": "0730"
+  },
+  "SV_OCT95": {
+   "off": "0C34"
+  }
+ },
+ {
+  "name": "sv_tr_s_second",
+  "type": "str",
+  "off": "0732",
+  "SV_JUL95": {
+   "off": "0734"
+  },
+  "SV_OCT95": {
+   "off": "0C38"
+  }
+ },
+ {
+  "name": "sv_tr_s_area_code",
+  "type": "str",
+  "off": "073C",
+  "SV_JUL95": {
+   "off": "073E"
+  },
+  "SV_OCT95": {
+   "off": "0C42"
+  }
+ },
+ {
+  "name": "sv_tr_s_hundred2",
+  "type": "str",
+  "off": "074E",
+  "SV_JUL95": {
+   "off": "0750"
+  },
+  "SV_OCT95": {
+   "off": "0C54"
+  }
+ },
+ {
+  "name": "sv_tr_s_thousand",
+  "type": "str",
+  "off": "075C",
+  "SV_JUL95": {
+   "off": "075E"
+  },
+  "SV_OCT95": {
+   "off": "0C62"
+  }
+ },
+ {
+  "name": "sv_tr_s_comma",
+  "type": "str",
+  "off": "0768",
+  "SV_JUL95": {
+   "off": "076A"
+  },
+  "SV_OCT95": {
+   "off": "0C6E"
+  }
+ },
+ {
+  "name": "sv_tr_s_slash",
+  "type": "str",
+  "off": "0772",
+  "SV_JUL95": {
+   "off": "0774"
+  },
+  "SV_OCT95": {
+   "off": "0892"
+  }
+ },
+ {
+  "name": "sv_tr_s_dash",
+  "type": "str",
+  "off": "077C",
+  "SV_JUL95": {
+   "off": "077E"
+  },
+  "SV_OCT95": {
+   "off": "0886"
+  }
+ },
+ {
+  "name": "sv_tr_s_plus",
+  "type": "str",
+  "off": "0784",
+  "SV_JUL95": {
+   "off": "0786"
+  },
+  "SV_OCT95": {
+   "off": "0874"
+  }
+ },
+ {
+  "name": "sv_tr_s_colon",
+  "type": "str",
+  "off": "078C",
+  "SV_JUL95": {
+   "off": "078E"
+  },
+  "SV_OCT95": {
+   "off": "0C78"
+  }
+ },
+ {
+  "name": "sv_tr_w_million",
+  "type": "str",
+  "off": "06E0",
+  "comment": "scale words (text) after a number",
+  "SV_JUL95": {
+   "off": "06E2"
+  },
+  "SV_OCT95": {
+   "off": "0BE6"
+  }
+ },
+ {
+  "name": "sv_tr_w_billion",
+  "type": "str",
+  "off": "06E8",
+  "SV_JUL95": {
+   "off": "06EA"
+  },
+  "SV_OCT95": {
+   "off": "0BEE"
+  }
+ },
+ {
+  "name": "sv_tr_w_trillion",
+  "type": "str",
+  "off": "06F0",
+  "SV_JUL95": {
+   "off": "06F2"
+  },
+  "SV_OCT95": {
+   "off": "0BF6"
+  }
+ },
+ {
+  "name": "sv_tr_w_quadrillion",
+  "type": "str",
+  "off": "06FA",
+  "SV_JUL95": {
+   "off": "06FC"
+  },
+  "SV_OCT95": {
+   "off": "0C00"
+  }
+ }
+]

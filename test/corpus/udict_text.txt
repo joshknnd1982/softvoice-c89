@@ -1,0 +1,611 @@
+softvoice
+softvoice's SoftVoice softvoices
+NASA nasa Nasa
+tom tomato tomatoes Tom TOM toms
+hello, hello. hello? hello-world helloworld
+xylophone zebra zebras
+42 420 4.2 123 1234 123rd
+&co &cop and&co
+café ÉCOLE école niño été zzü x® ×÷ a½
+{{rate 150}} hello softvoice
+say "hello" (tomato) [NASA]
+€hello world
+say €softvoice now
+caf€ ni€o
+€NASA €€ 123
+word€ €été zz€
+{{rate €}} café €
+hello world
+say softvoice now
+caf nio
+NASA  123
+word été zz
+{{rate }} café 
+‚hello world
+say ‚softvoice now
+caf‚ ni‚o
+‚NASA ‚‚ 123
+word‚ ‚été zz‚
+{{rate ‚}} café ‚
+ƒhello world
+say ƒsoftvoice now
+cafƒ niƒo
+ƒNASA ƒƒ 123
+wordƒ ƒété zzƒ
+{{rate ƒ}} café ƒ
+„hello world
+say „softvoice now
+caf„ ni„o
+„NASA „„ 123
+word„ „été zz„
+{{rate „}} café „
+…hello world
+say …softvoice now
+caf… ni…o
+…NASA …… 123
+word… …été zz…
+{{rate …}} café …
+†hello world
+say †softvoice now
+caf† ni†o
+†NASA †† 123
+word† †été zz†
+{{rate †}} café †
+‡hello world
+say ‡softvoice now
+caf‡ ni‡o
+‡NASA ‡‡ 123
+word‡ ‡été zz‡
+{{rate ‡}} café ‡
+ˆhello world
+say ˆsoftvoice now
+cafˆ niˆo
+ˆNASA ˆˆ 123
+wordˆ ˆété zzˆ
+{{rate ˆ}} café ˆ
+‰hello world
+say ‰softvoice now
+caf‰ ni‰o
+‰NASA ‰‰ 123
+word‰ ‰été zz‰
+{{rate ‰}} café ‰
+Šhello world
+say Šsoftvoice now
+cafŠ niŠo
+ŠNASA ŠŠ 123
+wordŠ Šété zzŠ
+{{rate Š}} café Š
+‹hello world
+say ‹softvoice now
+caf‹ ni‹o
+‹NASA ‹‹ 123
+word‹ ‹été zz‹
+{{rate ‹}} café ‹
+Œhello world
+say Œsoftvoice now
+cafŒ niŒo
+ŒNASA ŒŒ 123
+wordŒ Œété zzŒ
+{{rate Œ}} café Œ
+hello world
+say softvoice now
+caf nio
+NASA  123
+word été zz
+{{rate }} café 
+hello world
+say softvoice now
+caf nio
+NASA  123
+word été zz
+{{rate }} café 
+hello world
+say softvoice now
+caf nio
+NASA  123
+word été zz
+{{rate }} café 
+hello world
+say softvoice now
+caf nio
+NASA  123
+word été zz
+{{rate }} café 
+‘hello world
+say ‘softvoice now
+caf‘ ni‘o
+‘NASA ‘‘ 123
+word‘ ‘été zz‘
+{{rate ‘}} café ‘
+’hello world
+say ’softvoice now
+caf’ ni’o
+’NASA ’’ 123
+word’ ’été zz’
+{{rate ’}} café ’
+“hello world
+say “softvoice now
+caf“ ni“o
+“NASA ““ 123
+word“ “été zz“
+{{rate “}} café “
+”hello world
+say ”softvoice now
+caf” ni”o
+”NASA ”” 123
+word” ”été zz”
+{{rate ”}} café ”
+•hello world
+say •softvoice now
+caf• ni•o
+•NASA •• 123
+word• •été zz•
+{{rate •}} café •
+–hello world
+say –softvoice now
+caf– ni–o
+–NASA –– 123
+word– –été zz–
+{{rate –}} café –
+—hello world
+say —softvoice now
+caf— ni—o
+—NASA —— 123
+word— —été zz—
+{{rate —}} café —
+˜hello world
+say ˜softvoice now
+caf˜ ni˜o
+˜NASA ˜˜ 123
+word˜ ˜été zz˜
+{{rate ˜}} café ˜
+™hello world
+say ™softvoice now
+caf™ ni™o
+™NASA ™™ 123
+word™ ™été zz™
+{{rate ™}} café ™
+šhello world
+say šsoftvoice now
+cafš nišo
+šNASA šš 123
+wordš šété zzš
+{{rate š}} café š
+›hello world
+say ›softvoice now
+caf› ni›o
+›NASA ›› 123
+word› ›été zz›
+{{rate ›}} café ›
+œhello world
+say œsoftvoice now
+cafœ niœo
+œNASA œœ 123
+wordœ œété zzœ
+{{rate œ}} café œ
+hello world
+say softvoice now
+caf nio
+NASA  123
+word été zz
+{{rate }} café 
+hello world
+say softvoice now
+caf nio
+NASA  123
+word été zz
+{{rate }} café 
+Ÿhello world
+say Ÿsoftvoice now
+cafŸ niŸo
+ŸNASA ŸŸ 123
+wordŸ Ÿété zzŸ
+{{rate Ÿ}} café Ÿ
+ hello world
+say  softvoice now
+caf  ni o
+ NASA    123
+word   été zz 
+{{rate  }} café  
+¡hello world
+say ¡softvoice now
+caf¡ ni¡o
+¡NASA ¡¡ 123
+word¡ ¡été zz¡
+{{rate ¡}} café ¡
+¢hello world
+say ¢softvoice now
+caf¢ ni¢o
+¢NASA ¢¢ 123
+word¢ ¢été zz¢
+{{rate ¢}} café ¢
+£hello world
+say £softvoice now
+caf£ ni£o
+£NASA ££ 123
+word£ £été zz£
+{{rate £}} café £
+¤hello world
+say ¤softvoice now
+caf¤ ni¤o
+¤NASA ¤¤ 123
+word¤ ¤été zz¤
+{{rate ¤}} café ¤
+¥hello world
+say ¥softvoice now
+caf¥ ni¥o
+¥NASA ¥¥ 123
+word¥ ¥été zz¥
+{{rate ¥}} café ¥
+¦hello world
+say ¦softvoice now
+caf¦ ni¦o
+¦NASA ¦¦ 123
+word¦ ¦été zz¦
+{{rate ¦}} café ¦
+§hello world
+say §softvoice now
+caf§ ni§o
+§NASA §§ 123
+word§ §été zz§
+{{rate §}} café §
+¨hello world
+say ¨softvoice now
+caf¨ ni¨o
+¨NASA ¨¨ 123
+word¨ ¨été zz¨
+{{rate ¨}} café ¨
+©hello world
+say ©softvoice now
+caf© ni©o
+©NASA ©© 123
+word© ©été zz©
+{{rate ©}} café ©
+ªhello world
+say ªsoftvoice now
+cafª niªo
+ªNASA ªª 123
+wordª ªété zzª
+{{rate ª}} café ª
+«hello world
+say «softvoice now
+caf« ni«o
+«NASA «« 123
+word« «été zz«
+{{rate «}} café «
+¬hello world
+say ¬softvoice now
+caf¬ ni¬o
+¬NASA ¬¬ 123
+word¬ ¬été zz¬
+{{rate ¬}} café ¬
+­hello world
+say ­softvoice now
+caf­ ni­o
+­NASA ­­ 123
+word­ ­été zz­
+{{rate ­}} café ­
+®hello world
+say ®softvoice now
+caf® ni®o
+®NASA ®® 123
+word® ®été zz®
+{{rate ®}} café ®
+¯hello world
+say ¯softvoice now
+caf¯ ni¯o
+¯NASA ¯¯ 123
+word¯ ¯été zz¯
+{{rate ¯}} café ¯
+°hello world
+say °softvoice now
+caf° ni°o
+°NASA °° 123
+word° °été zz°
+{{rate °}} café °
+±hello world
+say ±softvoice now
+caf± ni±o
+±NASA ±± 123
+word± ±été zz±
+{{rate ±}} café ±
+²hello world
+say ²softvoice now
+caf² ni²o
+²NASA ²² 123
+word² ²été zz²
+{{rate ²}} café ²
+³hello world
+say ³softvoice now
+caf³ ni³o
+³NASA ³³ 123
+word³ ³été zz³
+{{rate ³}} café ³
+´hello world
+say ´softvoice now
+caf´ ni´o
+´NASA ´´ 123
+word´ ´été zz´
+{{rate ´}} café ´
+µhello world
+say µsoftvoice now
+cafµ niµo
+µNASA µµ 123
+wordµ µété zzµ
+{{rate µ}} café µ
+¶hello world
+say ¶softvoice now
+caf¶ ni¶o
+¶NASA ¶¶ 123
+word¶ ¶été zz¶
+{{rate ¶}} café ¶
+¸hello world
+say ¸softvoice now
+caf¸ ni¸o
+¸NASA ¸¸ 123
+word¸ ¸été zz¸
+{{rate ¸}} café ¸
+ºhello world
+say ºsoftvoice now
+cafº niºo
+ºNASA ºº 123
+wordº ºété zzº
+{{rate º}} café º
+¼hello world
+say ¼softvoice now
+caf¼ ni¼o
+¼NASA ¼¼ 123
+word¼ ¼été zz¼
+{{rate ¼}} café ¼
+¾hello world
+say ¾softvoice now
+caf¾ ni¾o
+¾NASA ¾¾ 123
+word¾ ¾été zz¾
+{{rate ¾}} café ¾
+Àhello world
+say Àsoftvoice now
+cafÀ niÀo
+ÀNASA ÀÀ 123
+wordÀ Àété zzÀ
+{{rate À}} café À
+Âhello world
+say Âsoftvoice now
+cafÂ niÂo
+ÂNASA ÂÂ 123
+wordÂ Âété zzÂ
+{{rate Â}} café Â
+Ähello world
+say Äsoftvoice now
+cafÄ niÄo
+ÄNASA ÄÄ 123
+wordÄ Äété zzÄ
+{{rate Ä}} café Ä
+Æhello world
+say Æsoftvoice now
+cafÆ niÆo
+ÆNASA ÆÆ 123
+wordÆ Æété zzÆ
+{{rate Æ}} café Æ
+Èhello world
+say Èsoftvoice now
+cafÈ niÈo
+ÈNASA ÈÈ 123
+wordÈ Èété zzÈ
+{{rate È}} café È
+Êhello world
+say Êsoftvoice now
+cafÊ niÊo
+ÊNASA ÊÊ 123
+wordÊ Êété zzÊ
+{{rate Ê}} café Ê
+Ìhello world
+say Ìsoftvoice now
+cafÌ niÌo
+ÌNASA ÌÌ 123
+wordÌ Ìété zzÌ
+{{rate Ì}} café Ì
+Îhello world
+say Îsoftvoice now
+cafÎ niÎo
+ÎNASA ÎÎ 123
+wordÎ Îété zzÎ
+{{rate Î}} café Î
+Ğhello world
+say Ğsoftvoice now
+cafĞ niĞo
+ĞNASA ĞĞ 123
+wordĞ Ğété zzĞ
+{{rate Ğ}} café Ğ
+Òhello world
+say Òsoftvoice now
+cafÒ niÒo
+ÒNASA ÒÒ 123
+wordÒ Òété zzÒ
+{{rate Ò}} café Ò
+Ôhello world
+say Ôsoftvoice now
+cafÔ niÔo
+ÔNASA ÔÔ 123
+wordÔ Ôété zzÔ
+{{rate Ô}} café Ô
+Öhello world
+say Ösoftvoice now
+cafÖ niÖo
+ÖNASA ÖÖ 123
+wordÖ Öété zzÖ
+{{rate Ö}} café Ö
+Øhello world
+say Øsoftvoice now
+cafØ niØo
+ØNASA ØØ 123
+wordØ Øété zzØ
+{{rate Ø}} café Ø
+Úhello world
+say Úsoftvoice now
+cafÚ niÚo
+ÚNASA ÚÚ 123
+wordÚ Úété zzÚ
+{{rate Ú}} café Ú
+Ühello world
+say Üsoftvoice now
+cafÜ niÜo
+ÜNASA ÜÜ 123
+wordÜ Üété zzÜ
+{{rate Ü}} café Ü
+Şhello world
+say Şsoftvoice now
+cafŞ niŞo
+ŞNASA ŞŞ 123
+wordŞ Şété zzŞ
+{{rate Ş}} café Ş
+àhello world
+say àsoftvoice now
+cafà niào
+àNASA àà 123
+wordà àété zzà
+{{rate à}} café à
+âhello world
+say âsoftvoice now
+cafâ niâo
+âNASA ââ 123
+wordâ âété zzâ
+{{rate â}} café â
+ähello world
+say äsoftvoice now
+cafä niäo
+äNASA ää 123
+wordä äété zzä
+{{rate ä}} café ä
+æhello world
+say æsoftvoice now
+cafæ niæo
+æNASA ææ 123
+wordæ æété zzæ
+{{rate æ}} café æ
+èhello world
+say èsoftvoice now
+cafè nièo
+èNASA èè 123
+wordè èété zzè
+{{rate è}} café è
+êhello world
+say êsoftvoice now
+cafê niêo
+êNASA êê 123
+wordê êété zzê
+{{rate ê}} café ê
+ìhello world
+say ìsoftvoice now
+cafì niìo
+ìNASA ìì 123
+wordì ìété zzì
+{{rate ì}} café ì
+îhello world
+say îsoftvoice now
+cafî niîo
+îNASA îî 123
+wordî îété zzî
+{{rate î}} café î
+ïhello world
+say ïsoftvoice now
+cafï niïo
+ïNASA ïï 123
+wordï ïété zzï
+{{rate ï}} café ï
+ğhello world
+say ğsoftvoice now
+cafğ niğo
+ğNASA ğğ 123
+wordğ ğété zzğ
+{{rate ğ}} café ğ
+ñhello world
+say ñsoftvoice now
+cafñ niño
+ñNASA ññ 123
+wordñ ñété zzñ
+{{rate ñ}} café ñ
+òhello world
+say òsoftvoice now
+cafò niòo
+òNASA òò 123
+wordò òété zzò
+{{rate ò}} café ò
+óhello world
+say ósoftvoice now
+cafó nióo
+óNASA óó 123
+wordó óété zzó
+{{rate ó}} café ó
+ôhello world
+say ôsoftvoice now
+cafô niôo
+ôNASA ôô 123
+wordô ôété zzô
+{{rate ô}} café ô
+õhello world
+say õsoftvoice now
+cafõ niõo
+õNASA õõ 123
+wordõ õété zzõ
+{{rate õ}} café õ
+öhello world
+say ösoftvoice now
+cafö niöo
+öNASA öö 123
+wordö öété zzö
+{{rate ö}} café ö
+÷hello world
+say ÷softvoice now
+caf÷ ni÷o
+÷NASA ÷÷ 123
+word÷ ÷été zz÷
+{{rate ÷}} café ÷
+øhello world
+say øsoftvoice now
+cafø niøo
+øNASA øø 123
+wordø øété zzø
+{{rate ø}} café ø
+ùhello world
+say ùsoftvoice now
+cafù niùo
+ùNASA ùù 123
+wordù ùété zzù
+{{rate ù}} café ù
+úhello world
+say úsoftvoice now
+cafú niúo
+úNASA úú 123
+wordú úété zzú
+{{rate ú}} café ú
+ûhello world
+say ûsoftvoice now
+cafû niûo
+ûNASA ûû 123
+wordû ûété zzû
+{{rate û}} café û
+ühello world
+say üsoftvoice now
+cafü niüo
+üNASA üü 123
+wordü üété zzü
+{{rate ü}} café ü
+ıhello world
+say ısoftvoice now
+cafı niıo
+ıNASA ıı 123
+wordı ıété zzı
+{{rate ı}} café ı
+şhello world
+say şsoftvoice now
+cafş nişo
+şNASA şş 123
+wordş şété zzş
+{{rate ş}} café ş
+ÿhello world
+say ÿsoftvoice now
+cafÿ niÿo
+ÿNASA ÿÿ 123
+wordÿ ÿété zzÿ
+{{rate ÿ}} café ÿ

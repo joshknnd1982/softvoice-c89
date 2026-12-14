@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVTTS in the browser</title>
+<style>
+  :root { color-scheme: light dark; --gap: 0.75rem; font-family: system-ui, sans-serif; line-height: 1.4; }
+  body { max-width: 52rem; margin: 1.5rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.4rem; margin: 0 0 0.25rem; }
+  p.lead { margin: 0 0 1rem; opacity: 0.8; }
+  textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 0.5rem; }
+  #phon { font-family: ui-monospace, Consolas, monospace; }
+  fieldset { border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 6px; margin: var(--gap) 0; padding: var(--gap); }
+  legend { padding: 0 0.3rem; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: var(--gap); }
+  .grid label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.9rem; }
+  input[type=number], select { font: inherit; padding: 0.25rem; }
+  .checks { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: var(--gap); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: var(--gap) 0; }
+  button { font: inherit; padding: 0.4rem 1rem; }
+  #status { min-height: 1.4em; }
+  #status.error { color: #c0392b; }
+  details { margin-top: var(--gap); }
+  #reading { border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 6px;
+             padding: 0.5rem 0.75rem; max-height: 12rem; overflow-y: auto; white-space: pre-wrap; margin: var(--gap) 0; }
+  #reading .word.current { background: Highlight; color: HighlightText; border-radius: 3px;
+                           outline: 2px solid Highlight; }
+</style>
+</head>
+<body>
+<h1>SVTTS in the browser</h1>
+<p class="lead">The SoftVoice synthesizer compiled to WebAssembly, running in a worker.</p>
+
+<label for="text">Text</label>
+<textarea id="text" rows="5">Hello. This is the SVTTS SoftVoice synthesizer, running in your browser as WebAssembly.</textarea>
+<div class="checks">
+  <label><input type="checkbox" id="phonemes"> Text is SoftVoice phonemes</label>
+  <label><input type="checkbox" id="trim"> Trim the silence after each sentence</label>
+  <label><input type="checkbox" id="highlight" checked> Highlight words as they are spoken</label>
+</div>
+
+<div class="buttons">
+  <button id="speak" type="button" disabled>Speak</button>
+  <button id="stop" type="button" disabled>Stop</button>
+  <button id="save" type="button" disabled>Save as WAV</button>
+  <button id="translate" type="button" disabled>Show phonemes</button>
+</div>
+<div id="status" role="status" aria-live="polite">Loading the engine…</div>
+<div id="reading" role="region" aria-label="Text being spoken" hidden></div>
+
+<fieldset>
+  <legend>Voice</legend>
+  <div class="grid">
+    <label>Personality <select id="personality"></select></label>
+    <label>Rate (words per minute) <input id="rate" type="number" min="20" max="500"></label>
+    <label>Pitch (Hz) <input id="pitch" type="number" min="10" max="2000"></label>
+    <label>Pitch range (%) <input id="f0range" type="number" min="0" max="500"></label>
+    <label>Intonation
+      <select id="f0style"><option value="0">Normal 1</option><option value="1">Normal 2</option>
+        <option value="2">Monotone</option><option value="3">Sing</option><option value="4">Random</option></select></label>
+    <label>Voicing
+      <select id="voicing"><option value="0">Normal</option><option value="1">Breathy</option><option value="2">Whispered</option></select></label>
+    <label>Speaking mode
+      <select id="speakmode"><option value="0">Natural</option><option value="1">Pause after every word</option><option value="2">Spell letter by letter</option></select></label>
+  </div>
+  <details>
+    <summary>More parameters</summary>
+    <div class="grid" style="margin-top: var(--gap)">
+      <label>Vocal tract
+        <select id="gender"><option value="0">Male</option><option value="1">Female</option><option value="2">Child</option><option value="3">Giant</option></select></label>
+      <label>Glottal source
+        <select id="glottal"><option value="0">Default</option><option value="1">Male</option><option value="2">Female</option><option value="3">Child</option>
+          <option value="4">High</option><option value="5">Mellow</option><option value="6">Impulse</option><option value="7">Odd</option><option value="8">Colossus</option></select></label>
+      <label>Pitch jitter <input id="perturb" type="number" min="0" max="500"></label>
+      <label>Vowel duration (%) <input id="vfactor" type="number"></label>
+      <label>Voicing amplitude offset <input id="avbias" type="number"></label>
+      <label>Aspiration amplitude offset <input id="ahbias" type="number"></label>
+      <label>Frication amplitude offset <input id="afbias" type="number"></label>
+    </div>
+  </details>
+  <div class="buttons"><button id="defaults" type="button" disabled>Voice defaults</button></div>
+</fieldset>
+
+<label for="phon">Phonemes</label>
+<textarea id="phon" rows="3" readonly placeholder="Show phonemes puts the translation here."></textarea>
+
+<script type="module">
+import { SvTts, PARAMS, wavFile, findWords } from './svtts.js';
+
+const $ = id => document.getElementById(id);
+const tts = new SvTts();
+const status = (msg, error = false) => { $('status').textContent = msg; $('status').classList.toggle('error', error); };
+const buttons = ['speak', 'save', 'translate', 'defaults'];
+const enable = on => buttons.forEach(b => $(b).disabled = !on);
+
+async function loadDefaults() {
+  const d = await tts.defaults(Number($('personality').value));
+  for (const k in PARAMS) if ($(k)) $(k).value = d[k];
+}
+
+function settings() {
+  const s = { personality: Number($('personality').value), trim: $('trim').checked, phonemes: $('phonemes').checked };
+  for (const k in PARAMS) {
+    const el = $(k);
+    if (!el || el.value === '') continue;
+    const v = Number(el.value);
+    if (!Number.isInteger(v)) throw new RangeError(`${el.closest('label').firstChild.textContent.trim()}: not a whole number`);
+    s[k] = v;
+  }
+  return s;
+}
+
+const failed = err => { status(err.message || String(err), true); };
+
+// the reading view: the text with every word in a span, the one being
+// spoken marked
+let spans = [], current = null;
+function showReading(text) {
+  const view = $('reading');
+  view.textContent = '';
+  spans = [];
+  let at = 0;
+  for (const w of findWords(text)) {
+    if (w.start > at) view.append(text.slice(at, w.start));
+    const span = document.createElement('span');
+    span.className = 'word';
+    span.textContent = text.slice(w.start, w.end);
+    view.append(span);
+    spans.push(span);
+    at = w.end;
+  }
+  if (at < text.length) view.append(text.slice(at));
+  view.hidden = false;
+  current = null;
+}
+function markWord(index) {
+  if (current) current.classList.remove('current');
+  current = spans[index] || null;
+  if (current) {
+    current.classList.add('current');
+    current.scrollIntoView({ block: 'nearest' });
+  }
+}
+const unmark = () => markWord(-1);
+
+$('personality').addEventListener('change', () => loadDefaults().catch(failed));
+$('defaults').addEventListener('click', () => loadDefaults().then(() => status('Voice defaults loaded.')).catch(failed));
+
+$('speak').addEventListener('click', async () => {
+  try {
+    const s = settings();
+    tts.stop();                       // anything still playing or synthesizing
+    $('stop').disabled = false;
+    status('Synthesizing…');
+    const text = $('text').value, highlight = $('highlight').checked && !s.phonemes;
+    if (highlight) showReading(text); else $('reading').hidden = true;
+    const r = await tts.speak(text, { ...s, onStart: () => status('Speaking…'),
+                                      onWord: highlight ? w => markWord(w.index) : undefined });
+    if (r.stopped) return;            // the Stop handler (or a new Speak) reported it
+    unmark();
+    $('stop').disabled = true;
+    if (r.rc) status(`The engine reported: ${r.error} (${r.seconds.toFixed(1)} s spoken before it).`, true);
+    else status(`Done (${r.seconds.toFixed(1)} s).`);
+  } catch (err) { $('stop').disabled = true; failed(err); }
+});
+
+$('stop').addEventListener('click', () => {
+  tts.stop();
+  unmark();
+  $('stop').disabled = true;
+  status('Stopped.');
+  $('speak').focus();
+});
+
+$('save').addEventListener('click', async () => {
+  try {
+    status('Synthesizing…');
+    const pcm = await tts.synthesize($('text').value, settings());
+    if (!pcm) return;
+    const url = URL.createObjectURL(new Blob([wavFile(pcm)], { type: 'audio/wav' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'svtts.wav' });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    status(`Saved svtts.wav (${(pcm.length / 11025).toFixed(1)} s).`);
+  } catch (err) { failed(err); }
+});
+
+$('translate').addEventListener('click', async () => {
+  try {
+    $('phon').value = await tts.translate($('text').value);
+    status('Phonemes shown below.');
+  } catch (err) { failed(err); }
+});
+
+try {
+  const { personalities } = await tts.info();
+  personalities.forEach((name, i) => $('personality').append(new Option(name, i)));
+  await loadDefaults();
+  enable(true);
+  status('Ready.');
+} catch (err) { failed(err); }
+</script>
+</body>
+</html>

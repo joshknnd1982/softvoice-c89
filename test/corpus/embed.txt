@@ -1,0 +1,42 @@
+/HEH5LOW {pitch 150} WER5LD.
+{rate 100}/HEH5LOW WER5LD, {rate 250}DHIHS IXZ AX TEH5ST.
+{voice female}/HEH5LOW WER5LD. {voice giantmale}DHIHS IXZ AX TEH5ST.
+{f0style monotone}/HEH5LOW WER5LD, DHIHS IXZ AX TEH5ST.
+{f0style sing}{c4} /HEH {e4}LOW {g4}WER {c5}LD.
+{f0style random}DHAX KWIH5K BRAW4N FAA5KS JAH5MPS OW5VER DHAX LEY5ZIY DAA5G.
+/HEH5LOW {500} WER5LD.
+{vibrato 80; modrate 60; mod 100}/HEH5LOW WER5LD AY4 AEM SIH5NXIHNX.
+{tremelo 60; mod 100}/HEH5LOW WER5LD AY4 AEM SIH5NXIHNX.
+{tonelo 60; mod 100; modramp 5}/HEH5LOW WER5LD AY4 AEM SIH5NXIHNX.
+{voicing breathy}/HEH5LOW WER5LD, {voicing whispered}DHIHS IXZ AX TEH5ST.
+{perturb 300}/HEH5LOW WER5LD. {f0range 400}DHIHS IXZ AX TEH5ST.
+{vfactor 200}/HEH5LOW WER5LD. {vfactor 50}DHIHS IXZ AX TEH5ST.
+{avbias 10; ahbias -5; afbias 5}/HEH5LOW WER5LD, SOW5 FAH5ZIY.
+{f1bias 100; f2bias -200; f3bias 300}/HEH5LOW WER5LD.
+{b1bias 50; b2bias 100; b3bias 100}/HEH5LOW WER5LD.
+{f4bias 200; f5bias -200; b4bias 50; b5bias 50}/HEH5LOW WER5LD.
+{tract child}/HEH5LOW WER5LD. {tract giant}DHIHS IXZ AX TEH5ST.
+{glot impulse}/HEH5LOW WER5LD. {glot odd}DHIHS IXZ AX TEH5ST.
+{hoarse 50}/HEH5LOW WER5LD.
+{f0up 50; f0down 50}/HEH5LOW WER5LD, DHIHS IXZ AX TEH5ST.
+{diplo 50}/HEH5LOW WER5LD.
+{articeff 50; articspd 50}/HEH5LOW WER5LD.
+{tempo 50}/HEH5LOW WER5LD, DHIHS IXZ AX TEH5ST.
+{comma 300; period 500}/HEH5LOW WER5LD, DHIHS IXZ AX TEH5ST. AE5ND MOH5R.
+{dash 400}WEH5L -- AY3 THIH5NXK SOW4.
+{transpose 2}{f0style sing}{c4}/HEH {d4}LOW.
+{finetune 20}/HEH5LOW WER5LD.
+{p200}/HEH5LOW {p100 3}WER5LD.
+{pitch 50%}/HEH5LOW WER5LD.
+{rate 20%}/HEH5LOW WER5LD.
+{speak spell}/HEH5LOW.
+{user 5; embed 3}/HEH5LOW WER5LD.
+{volume 50}/HEH5LOW WER5LD.
+{pause 300}/HEH5LOW {pause 100}WER5LD.
+{avspeed 50; ahspeed 50; afspeed 50}/HEH5LOW WER5LD.
+{rate 200} {pitch 80}/HEH5LOW WER5LD.
+{voice robotoid; rate 120}/HEH5LOW WER5LD.
+/HEH5LOW{bogus 3} WER5LD.
+/HEH5LOW WER5{pitch 300 2}LD.
+{mouths on; wordsync on}/HEH5LOW WER5LD.
+{f0style style1}/HEH5LOW WER5LD. {f0style style2}DHIHS IXZ AX TEH5ST.

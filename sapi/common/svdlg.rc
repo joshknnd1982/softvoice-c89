@@ -1,0 +1,87 @@
+/*
+ * svdlg.rc - the voice settings dialog (svdlg.cpp), included by the
+ * engines' resource scripts.
+ */
+#include <commctrl.h>
+#include "svdlgres.h"
+
+/* SAPI 4 ITTSDialogs::GeneralDlg, SAPI 5 EngineProperties */
+IDD_GENERAL DIALOGEX 0, 0, 268, 351
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "SVTTS Settings"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    GROUPBOX        "Voice settings", -1, 7, 7, 254, 128
+    LTEXT           "&Voice:", -1, 15, 22, 64, 8
+    COMBOBOX        IDC_VOICE, 82, 20, 110, 200, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "&Defaults", IDC_DEFAULTS, 198, 19, 55, 14
+
+    LTEXT           "&Rate (words/min):", -1, 15, 42, 64, 8
+    EDITTEXT        IDC_RATE, 82, 40, 45, 12, ES_NUMBER | ES_AUTOHSCROLL
+    CONTROL         "", IDC_RATESPIN, UPDOWN_CLASS, UDS_SETBUDDYINT | UDS_ALIGNRIGHT |
+                    UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 0, 0, 0, 0
+    LTEXT           "Vol&ume (%):", -1, 140, 42, 52, 8
+    EDITTEXT        IDC_VOLUME, 198, 40, 45, 12, ES_NUMBER | ES_AUTOHSCROLL
+    CONTROL         "", IDC_VOLUMESPIN, UPDOWN_CLASS, UDS_SETBUDDYINT | UDS_ALIGNRIGHT |
+                    UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 0, 0, 0, 0
+
+    LTEXT           "&Pitch (Hz):", -1, 15, 60, 64, 8
+    EDITTEXT        IDC_PITCH, 82, 58, 45, 12, ES_NUMBER | ES_AUTOHSCROLL
+    CONTROL         "", IDC_PITCHSPIN, UPDOWN_CLASS, UDS_SETBUDDYINT | UDS_ALIGNRIGHT |
+                    UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 0, 0, 0, 0
+    LTEXT           "&Contour:", -1, 140, 60, 52, 8
+    COMBOBOX        IDC_F0STYLE, 198, 58, 55, 100, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    LTEXT           "Pitc&h range (%):", -1, 15, 78, 64, 8
+    EDITTEXT        IDC_RANGE, 82, 76, 45, 12, ES_NUMBER | ES_AUTOHSCROLL
+    CONTROL         "", IDC_RANGESPIN, UPDOWN_CLASS, UDS_SETBUDDYINT | UDS_ALIGNRIGHT |
+                    UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 0, 0, 0, 0
+    LTEXT           "Voic&ing:", -1, 140, 78, 52, 8
+    COMBOBOX        IDC_VOICING, 198, 76, 55, 100, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    AUTOCHECKBOX    "Pause after every &word", IDC_WORDMODE, 15, 98, 110, 10, WS_TABSTOP
+    AUTOCHECKBOX    "&Spell words letter by letter", IDC_SPELL, 140, 98, 115, 10, WS_TABSTOP
+    LTEXT           "", IDC_NOTE,
+                    15, 111, 240, 16
+
+    GROUPBOX        "Voice quality", -1, 7, 141, 254, 50
+    LTEXT           "Vowel &length (%):", -1, 15, 156, 80, 8
+    EDITTEXT        IDC_VFACTOR, 97, 154, 40, 12, ES_NUMBER | ES_AUTOHSCROLL
+    CONTROL         "", IDC_VFACTORSPIN, UPDOWN_CLASS, UDS_SETBUDDYINT | UDS_ALIGNRIGHT |
+                    UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 0, 0, 0, 0
+    LTEXT           "V&ocal tract:", -1, 143, 156, 53, 8
+    COMBOBOX        IDC_GENDER, 198, 154, 55, 100, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    LTEXT           "Pitch p&erturbation:", -1, 15, 174, 80, 8
+    EDITTEXT        IDC_PERTURB, 97, 172, 40, 12, ES_NUMBER | ES_AUTOHSCROLL
+    CONTROL         "", IDC_PERTURBSPIN, UPDOWN_CLASS, UDS_SETBUDDYINT | UDS_ALIGNRIGHT |
+                    UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 0, 0, 0, 0
+    LTEXT           "&Glottal source:", -1, 143, 174, 53, 8
+    COMBOBOX        IDC_GLOTTAL, 198, 172, 55, 150, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    GROUPBOX        "Source levels", -1, 7, 197, 254, 67
+    LTEXT           "Voicing (AV) &bias:", -1, 15, 212, 80, 8
+    EDITTEXT        IDC_AVBIAS, 97, 210, 40, 12, ES_AUTOHSCROLL
+    CONTROL         "", IDC_AVBIASSPIN, UPDOWN_CLASS, UDS_SETBUDDYINT | UDS_ALIGNRIGHT |
+                    UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 0, 0, 0, 0
+
+    LTEXT           "Aspiratio&n (AH) bias:", -1, 15, 230, 80, 8
+    EDITTEXT        IDC_AHBIAS, 97, 228, 40, 12, ES_AUTOHSCROLL
+    CONTROL         "", IDC_AHBIASSPIN, UPDOWN_CLASS, UDS_SETBUDDYINT | UDS_ALIGNRIGHT |
+                    UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 0, 0, 0, 0
+
+    LTEXT           "&Frication (AF) bias:", -1, 15, 248, 80, 8
+    EDITTEXT        IDC_AFBIAS, 97, 246, 40, 12, ES_AUTOHSCROLL
+    CONTROL         "", IDC_AFBIASSPIN, UPDOWN_CLASS, UDS_SETBUDDYINT | UDS_ALIGNRIGHT |
+                    UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 0, 0, 0, 0
+
+    GROUPBOX        "Test", -1, 7, 270, 254, 52
+    LTEXT           "&Text:", -1, 15, 285, 24, 8
+    EDITTEXT        IDC_TESTTEXT, 42, 283, 211, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "Spea&k", IDC_SPEAK, 142, 302, 55, 14
+    PUSHBUTTON      "S&top", IDC_STOP, 198, 302, 55, 14, WS_DISABLED
+
+    DEFPUSHBUTTON   "OK", IDOK, 92, 330, 55, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 149, 330, 55, 14
+    PUSHBUTTON      "&Apply", IDC_APPLY, 206, 330, 55, 14, WS_DISABLED
+END

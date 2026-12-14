@@ -1,0 +1,180 @@
+/* NoteTalk resources */
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+
+#ifndef RT_MANIFEST
+#define RT_MANIFEST 24
+#endif
+#ifndef DS_SHELLFONT
+#define DS_SHELLFONT (DS_SETFONT | DS_FIXEDSYS)
+#endif
+
+IDI_APP     ICON    "notetalk.ico"
+IDB_TOOLBAR BITMAP  "toolbar.bmp"
+1           RT_MANIFEST "notetalk.manifest"
+
+IDR_MAINMENU MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&New\tCtrl+N",            IDM_NEW
+        MENUITEM "&Open...\tCtrl+O",        IDM_OPEN
+        MENUITEM "&Save\tCtrl+S",           IDM_SAVE
+        MENUITEM "Save &As...",             IDM_SAVEAS
+        MENUITEM SEPARATOR
+        MENUITEM "&Print...\tCtrl+P",       IDM_PRINT
+        MENUITEM "P&rint Setup...",         IDM_PRINTSETUP
+        MENUITEM SEPARATOR
+        MENUITEM "&Export WAV...\tCtrl+E",  IDM_EXPORTWAV
+        MENUITEM SEPARATOR
+        POPUP "Recent &Files"
+        BEGIN
+            MENUITEM "(empty)",             IDM_MRUEMPTY, GRAYED
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit",                   IDM_EXIT
+    END
+    POPUP "&Edit"
+    BEGIN
+        MENUITEM "&Undo\tCtrl+Z",           IDM_UNDO
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X",            IDM_CUT
+        MENUITEM "&Copy\tCtrl+C",           IDM_COPY
+        MENUITEM "&Paste\tCtrl+V",          IDM_PASTE
+        MENUITEM "De&lete\tDel",            IDM_DELETE
+        MENUITEM SEPARATOR
+        MENUITEM "&Find...\tCtrl+F",        IDM_FIND
+        MENUITEM "Find &Next\tF3",          IDM_FINDNEXT
+        MENUITEM "&Replace...\tCtrl+H",     IDM_REPLACE
+        MENUITEM SEPARATOR
+        MENUITEM "Select &All\tCtrl+A",     IDM_SELECTALL
+    END
+    POPUP "F&ormat"
+    BEGIN
+        MENUITEM "&Word Wrap",              IDM_WORDWRAP
+        MENUITEM "&Font...",                IDM_FONT
+    END
+    POPUP "&Speech"
+    BEGIN
+        MENUITEM "&Play\tF5",               IDM_PLAY
+        MENUITEM "P&ause\tF6",              IDM_PAUSE
+        MENUITEM "&Stop\tF7",               IDM_STOP
+        MENUITEM SEPARATOR
+        POPUP "&Voice"
+        BEGIN
+            MENUITEM "Male",                IDM_VOICE0
+        END
+        MENUITEM "Se&ttings...\tCtrl+T",    IDM_SETTINGS
+        MENUITEM SEPARATOR
+        MENUITEM "P&honeme Input\tCtrl+Shift+P", IDM_PHONEMES
+    END
+    POPUP "&View"
+    BEGIN
+        MENUITEM "&Toolbar",                IDM_TOOLBAR
+        MENUITEM "&Status Bar",             IDM_STATUSBAR
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&About NoteTalk...",      IDM_ABOUT
+    END
+END
+
+IDR_ACCEL ACCELERATORS
+BEGIN
+    "N",        IDM_NEW,        VIRTKEY, CONTROL
+    "O",        IDM_OPEN,       VIRTKEY, CONTROL
+    "S",        IDM_SAVE,       VIRTKEY, CONTROL
+    "E",        IDM_EXPORTWAV,  VIRTKEY, CONTROL
+    "F",        IDM_FIND,       VIRTKEY, CONTROL
+    "H",        IDM_REPLACE,    VIRTKEY, CONTROL
+    "T",        IDM_SETTINGS,   VIRTKEY, CONTROL
+    "P",        IDM_PRINT,      VIRTKEY, CONTROL
+    "P",        IDM_PHONEMES,   VIRTKEY, CONTROL, SHIFT
+    "A",        IDM_SELECTALL,  VIRTKEY, CONTROL
+    VK_F3,      IDM_FINDNEXT,   VIRTKEY
+    VK_F5,      IDM_PLAY,       VIRTKEY
+    VK_F6,      IDM_PAUSE,      VIRTKEY
+    VK_F7,      IDM_STOP,       VIRTKEY
+END
+
+IDD_SETTINGS DIALOGEX 0, 0, 312, 236
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Speech Settings"
+FONT 8, "MS Shell Dlg 2", 0, 0, 0x1
+BEGIN
+    GROUPBOX        "Voice", -1, 7, 4, 146, 124
+    LTEXT           "&Personality:", -1, 14, 19, 52, 8
+    COMBOBOX        IDC_PERSONALITY, 68, 17, 78, 200, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Vocal &tract:", -1, 14, 37, 52, 8
+    COMBOBOX        IDC_GENDER, 68, 35, 78, 100, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Glottal source:", -1, 14, 55, 52, 8
+    COMBOBOX        IDC_GLOTTAL, 68, 53, 78, 150, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Voic&ing:", -1, 14, 73, 52, 8
+    COMBOBOX        IDC_VOICING, 68, 71, 78, 100, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Contour:", -1, 14, 91, 52, 8
+    COMBOBOX        IDC_CONTOUR, 68, 89, 78, 100, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Spea&king:", -1, 14, 109, 52, 8
+    COMBOBOX        IDC_SPEAKMODE, 68, 107, 78, 100, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    GROUPBOX        "Prosody", -1, 159, 4, 146, 88
+    LTEXT           "&Rate (words/min):", -1, 166, 19, 82, 8
+    EDITTEXT        IDC_RATE, 250, 17, 48, 12, ES_NUMBER | ES_AUTOHSCROLL
+    CONTROL         "", IDC_RATE_UD, "msctls_updown32", UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 0, 0, 0, 0
+    LTEXT           "Pitc&h (Hz):", -1, 166, 34, 82, 8
+    EDITTEXT        IDC_PITCH, 250, 32, 48, 12, ES_NUMBER | ES_AUTOHSCROLL
+    CONTROL         "", IDC_PITCH_UD, "msctls_updown32", UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 0, 0, 0, 0
+    LTEXT           "Pitch ra&nge (%):", -1, 166, 49, 82, 8
+    EDITTEXT        IDC_RANGE, 250, 47, 48, 12, ES_NUMBER | ES_AUTOHSCROLL
+    CONTROL         "", IDC_RANGE_UD, "msctls_updown32", UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 0, 0, 0, 0
+    LTEXT           "Pitch p&erturbation:", -1, 166, 64, 82, 8
+    EDITTEXT        IDC_PERTURB, 250, 62, 48, 12, ES_NUMBER | ES_AUTOHSCROLL
+    CONTROL         "", IDC_PERTURB_UD, "msctls_updown32", UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 0, 0, 0, 0
+    LTEXT           "&Vowel length (%):", -1, 166, 79, 82, 8
+    EDITTEXT        IDC_VFACTOR, 250, 77, 48, 12, ES_NUMBER | ES_AUTOHSCROLL
+    CONTROL         "", IDC_VFACTOR_UD, "msctls_updown32", UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 0, 0, 0, 0
+
+    GROUPBOX        "Source levels", -1, 159, 96, 146, 64
+    LTEXT           "Voicing (A&V) bias:", -1, 166, 111, 82, 8
+    EDITTEXT        IDC_AVBIAS, 250, 109, 48, 12, ES_AUTOHSCROLL
+    CONTROL         "", IDC_AVBIAS_UD, "msctls_updown32", UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 0, 0, 0, 0
+    LTEXT           "Aspiration (AH) bias:", -1, 166, 126, 82, 8
+    EDITTEXT        IDC_AHBIAS, 250, 124, 48, 12, ES_AUTOHSCROLL
+    CONTROL         "", IDC_AHBIAS_UD, "msctls_updown32", UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 0, 0, 0, 0
+    LTEXT           "Frication (A&F) bias:", -1, 166, 141, 82, 8
+    EDITTEXT        IDC_AFBIAS, 250, 139, 48, 12, ES_AUTOHSCROLL
+    CONTROL         "", IDC_AFBIAS_UD, "msctls_updown32", UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 0, 0, 0, 0
+
+    GROUPBOX        "Test", -1, 7, 164, 298, 44
+    EDITTEXT        IDC_TESTTEXT, 14, 177, 284, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "&Speak", IDC_TEST, 14, 191, 50, 13
+    PUSHBUTTON      "St&op", IDC_STOPTEST, 68, 191, 50, 13
+    PUSHBUTTON      "&Defaults", IDC_DEFAULTS, 7, 216, 60, 14
+    DEFPUSHBUTTON   "OK", IDOK, 199, 216, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 255, 216, 50, 14
+    LTEXT           "Choosing a personality loads its settings.", -1, 7, 134, 146, 24
+END
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "NoteTalk - SoftVoice speech workbench"
+            VALUE "FileVersion", "1.0"
+            VALUE "InternalName", "notetalk"
+            VALUE "OriginalFilename", "notetalk.exe"
+            VALUE "ProductName", "NoteTalk"
+            VALUE "ProductVersion", "1.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

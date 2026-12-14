@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SoftVoice for NVDA</title></head>
+<body>
+<h1>SoftVoice for NVDA</h1>
+<p>This add-on provides the SoftVoice speech synthesizer, a formant synthesizer
+from 1993-95 (the lineage of the Amiga narrator). The engine is a bit-exact,
+portable C reimplementation of the original SVTTS and SVTRAN libraries.</p>
+<p>Select it under NVDA menu, Preferences, Settings, Speech, Change synthesizer:
+"SoftVoice". English only.</p>
+<h2>Voice settings</h2>
+<ul>
+<li><b>Voice</b>: the 20 original personalities (Male, Female, Large Male, Child,
+Giant Male, Mellow Female, Mellow Male, Crisp Male, The Fly, Robotoid, Martian,
+Colossus, Fast Fred, Old Woman, Munchkin, Troll, Nerd, Milktoast, Tipsy, Choir Boy).
+Choosing a voice loads all of its parameters.</li>
+<li><b>Rate</b>: 40 to 500 words per minute.</li>
+<li><b>Pitch</b>: 30 to 600 Hz (logarithmic).</li>
+<li><b>Inflection</b>: pitch range, 0 to 300 %.</li>
+<li><b>Volume</b>.</li>
+<li><b>Vocal tract</b>: Male, Female, Child or Big male formant scaling.</li>
+<li><b>Glottal source</b>: one of nine voice source waveforms.</li>
+<li><b>Voicing</b>: Normal, Breathy or Whispered.</li>
+<li><b>Intonation contour</b>: Normal 1, Normal 2, Monotone, Sung or Random.</li>
+<li><b>Speaking mode</b>: Natural or Word at a time.</li>
+<li><b>Pitch perturbation</b>: random pitch jitter.</li>
+<li><b>Vowel length</b>: vowel duration factor, 10 to 500 %.</li>
+<li><b>Voicing, Aspiration and Frication level</b>: source level biases;
+50 is neutral.</li>
+<li><b>Allow embedded commands</b> (off by default): when checked, text may
+contain SoftVoice commands written in double braces, for example
+<code>{{rate 120}}</code>, <code>{{pitch 200}}</code>, <code>{{voice female}}</code>,
+<code>{{voicing whispered}}</code>, <code>{{f0style sing}}{{c4}}</code> or
+<code>{{vibrato 80; mod 100}}</code>. A command applies until the end of the
+utterance. When unchecked, braces are read as parentheses, so documents and web
+pages cannot change the voice.</li>
+<li><b>Shorten pauses</b> (off by default): when checked, the pauses at commas,
+dashes and the ends of sentences are much shorter, which makes reading faster.</li>
+</ul>
+<p>All settings, including the checkboxes, are also available in the synth settings ring.</p>
+<p>The add-on works with 32-bit NVDA (2023.1 to 2025.3) and 64-bit NVDA (2026.1 and later):
+it contains the engine compiled for both.</p>
+</body></html>

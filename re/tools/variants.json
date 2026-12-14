@@ -1,0 +1,28 @@
+[
+ {
+  "macro": "SV_OCT95",
+  "comment": "SVTTS.DLL Oct 21 1995 / SVTRAN.DLL Oct 30 1995 (Theatrix Interactive)",
+  "svtts": "dll_oct95/SVTTS.DLL",
+  "tables": {"sv_phtab": "19F6", "sv_phflags": "2B52"},
+  "clip": "0634",
+  "svtran": "dll_oct95/SVTRAN.DLL",
+  "svtran_code": true
+ },
+ {
+  "macro": "SV_JUL95",
+  "comment": "SVTTS.DLL Jul 19 1995 / SVTRAN.DLL Sep 21 1995 (Theatrix Interactive)",
+  "svtts": "dll_jul95/SVTTS.DLL",
+  "tables": {"sv_phtab": "19F4", "sv_phflags": "2B4E"},
+  "clip": "0634",
+  "svtran": "dll_jul95/SVTRAN.DLL",
+  "svtran_code": true
+ },
+ {
+  "macro": "SV_DEC94",
+  "comment": "SVTTS.DLL Dec 29 1994 / SVTRAN.DLL Dec 28 1994 (Willow Pond)",
+  "svtts": "dll_dec94/SVTTS.DLL",
+  "tables": {"sv_phtab": "1912", "sv_phflags": "2A52"},
+  "clip": "05E4",
+  "svtran": "dll_dec94/SVTRAN.DLL"
+ }
+]

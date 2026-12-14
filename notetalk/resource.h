@@ -1,0 +1,72 @@
+/* resource identifiers for NoteTalk */
+#define IDI_APP             1
+#define IDR_MAINMENU        100
+#define IDR_ACCEL           101
+#define IDB_TOOLBAR         102
+#define IDD_SETTINGS        200
+
+/* File */
+#define IDM_NEW             1000
+#define IDM_OPEN            1001
+#define IDM_SAVE            1002
+#define IDM_SAVEAS          1003
+#define IDM_EXPORTWAV       1004
+#define IDM_EXIT            1005
+#define IDM_PRINT           1006
+#define IDM_PRINTSETUP      1007
+#define IDM_MRUCLEAR        1009
+#define IDM_MRU0            1010    /* .. IDM_MRU0 + MAX_RECENT - 1 */
+#define IDM_MRUEMPTY        1019
+/* Edit */
+#define IDM_UNDO            1100
+#define IDM_CUT             1101
+#define IDM_COPY            1102
+#define IDM_PASTE           1103
+#define IDM_DELETE          1104
+#define IDM_SELECTALL       1105
+#define IDM_FIND            1106
+#define IDM_FINDNEXT        1107
+#define IDM_REPLACE         1108
+/* Format */
+#define IDM_WORDWRAP        1200
+#define IDM_FONT            1201
+/* Speech */
+#define IDM_PLAY            1300
+#define IDM_PAUSE           1301
+#define IDM_STOP            1302
+#define IDM_SETTINGS        1303
+#define IDM_PHONEMES        1304
+#define IDM_VOICE0          1320    /* .. IDM_VOICE0 + 19 */
+/* View */
+#define IDM_TOOLBAR         1350
+#define IDM_STATUSBAR       1351
+/* Help */
+#define IDM_ABOUT           1400
+
+/* settings dialog */
+#define IDC_PERSONALITY     2000
+#define IDC_GENDER          2001
+#define IDC_GLOTTAL         2002
+#define IDC_VOICING         2003
+#define IDC_CONTOUR         2004
+#define IDC_SPEAKMODE       2005
+#define IDC_RATE            2010
+#define IDC_RATE_UD         2011
+#define IDC_PITCH           2012
+#define IDC_PITCH_UD        2013
+#define IDC_RANGE           2014
+#define IDC_RANGE_UD        2015
+#define IDC_PERTURB         2016
+#define IDC_PERTURB_UD      2017
+#define IDC_VFACTOR         2018
+#define IDC_VFACTOR_UD      2019
+#define IDC_AVBIAS          2020
+#define IDC_AVBIAS_UD       2021
+#define IDC_AHBIAS          2022
+#define IDC_AHBIAS_UD       2023
+#define IDC_AFBIAS          2024
+#define IDC_AFBIAS_UD       2025
+#define IDC_TESTTEXT        2030
+#define IDC_TEST            2031
+#define IDC_STOPTEST        2032
+#define IDC_DEFAULTS        2033

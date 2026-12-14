@@ -1,0 +1,8 @@
+LIBRARY      SVTTS4
+DESCRIPTION  'SVTTS SoftVoice SAPI 4 Text-to-Speech Engine'
+
+EXPORTS
+    DllGetClassObject   PRIVATE
+    DllCanUnloadNow     PRIVATE
+    DllRegisterServer   PRIVATE
+    DllUnregisterServer PRIVATE

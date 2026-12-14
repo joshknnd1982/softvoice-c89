@@ -1,0 +1,19 @@
+# test/udict.sh: user dictionary for the October 1995 translator (latin-1)
+softvoice SAO5FTVOYS
+=NASA NAE5SAX
+hello HAXLOW5
+tom TAA5M
+tomato TAHMEY5TOW
+xylophone ZAY5LAXFOWN
+zebra ZIY5BRAX
+42 FOH5RTIYTUW5
+123 WAH5NTUWTHRIY5
+&co AE5NDKOW5
+café KAEFEY5
+niño NIY5NYOW
+été EY5TEY5
+zzü ZUW5
+=ÉCOLE EYKOW5L
+x® EH5KSR
+×÷ TAY5MZ
+a½ HAE5F
