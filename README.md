@@ -424,3 +424,7 @@ The rule dictionary and numeric tables in `sv_tables.c` / `sv_trtab.c` are
 extracted from the original DLLs; the code is a new implementation written
 from analysis of the binaries. Check the licensing situation of the original
 SoftVoice data before redistributing.
+
+## License
+
+The code is free software under the [MIT License](LICENSE). The voice data built into it comes from the original program and is not covered by that license; [NOTICE](NOTICE) says more.
