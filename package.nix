@@ -24,9 +24,21 @@ stdenv.mkDerivation {
 
   buildPhase = ''
     runHook preBuild
-    make -j$NIX_BUILD_CORES CC=$CC libsvtts.a
+    # The four original releases of the engine, side by side: in each one only
+    # the interface stays visible, with the release in front of its names.
+    for r in dec94 apr95 jul95 oct95; do
+      mkdir -p releases/$r
+      for c in src/sv_*.c nvda/dll/svttsdll.c; do
+        $CC -O2 -fPIC -DSV_''${r^^} -c -o releases/$r/$(basename $c .c).o $c &
+      done
+      wait
+      $CC -r -nostdlib -o releases/$r.o releases/$r/*.o
+      $OBJCOPY --wildcard --keep-global-symbol='svd_*' releases/$r.o
+      $NM -g --defined-only releases/$r.o | while read -r _ _ name; do echo "$name ''${r}_$name"; done > releases/$r.names
+      $OBJCOPY --redefine-syms=releases/$r.names releases/$r.o
+    done
     $CC -std=gnu11 -O2 -Wall -Wextra -Ilinux -Isrc -Invda/dll -o sd_softvoice \
-      linux/sd_engine.c linux/adapter.c nvda/dll/svttsdll.c libsvtts.a -lpthread -lm
+      linux/sd_engine.c linux/adapter.c releases/*.o -lpthread -lm
     runHook postBuild
   '';
 

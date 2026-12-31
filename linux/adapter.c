@@ -6,15 +6,37 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#define SVD_NO_PROTOTYPES
+#define SVD_STATIC
 #include "../nvda/dll/svttsdll.h"
 #include "sd_engine.h"
+
+/* The library is built four times, once as each original release; package.nix
+ * puts the release in front of the names of its functions. */
+#define DEC94(name) extern __typeof__(*(PFN_##name)0) dec94_##name;
+#define APR95(name) extern __typeof__(*(PFN_##name)0) apr95_##name;
+#define JUL95(name) extern __typeof__(*(PFN_##name)0) jul95_##name;
+#define OCT95(name) extern __typeof__(*(PFN_##name)0) oct95_##name;
+SVD_FUNCTIONS(DEC94)
+SVD_FUNCTIONS(APR95)
+SVD_FUNCTIONS(JUL95)
+SVD_FUNCTIONS(OCT95)
+#define DEC94_(name) dec94_##name,
+#define APR95_(name) apr95_##name,
+#define JUL95_(name) jul95_##name,
+#define OCT95_(name) oct95_##name,
+static const struct { SVD_FUNCTIONS(SVD_DECLARE_POINTER) } releases[4] = {
+    { SVD_FUNCTIONS(DEC94_) }, { SVD_FUNCTIONS(APR95_) }, { SVD_FUNCTIONS(JUL95_) }, { SVD_FUNCTIONS(OCT95_) } };
+static int now = 1;                      /* April 1995 */
+#define sv releases[now]
 
 const char *const sdm_name = "softvoice";
 const int sdm_charset = SDM_CP1252;
 const int sdm_max_chunk = 1000;
 const int sdm_gap_ms = 120;
 const int sdm_cut_at_marks = 0;
-const char *const sdm_names = "";
+const char *const sdm_names = "*~^";
+const int sdm_has_pitch = 1;
 static SvdVoice *h;
 
 const SdmVoice *sdm_voices(int *n)
@@ -39,8 +61,9 @@ static const char *const voicing[] = { "normal", "breathy", "whispered" };
 static const char *const style[] = { "normal1", "normal2", "monotone", "sung", "random" };
 static const char *const mode[] = { "natural", "words" };
 static const char *const rates[] = { "11025", "8000" };
+static const char *const release[] = { "december1994", "april1995", "september1995", "october1995" };
 static char dict_file[SDM_FILE];
-enum { O_TRACT, O_GLOTTAL, O_VOICING, O_STYLE, O_TONE, O_PERTURB, O_VFACTOR, O_F0UP, O_F0DOWN, O_ARTICEFF, O_ARTICSPD, O_AVBIAS, O_AHBIAS, O_AFBIAS, O_AVSPEED, O_AHSPEED, O_AFSPEED, O_F1BIAS, O_F2BIAS, O_F3BIAS, O_B1BIAS, O_B2BIAS, O_B3BIAS, O_F4, O_B4, O_F5, O_B5, O_OCTAVE, O_MODE, O_PAUSES, O_RAW, O_RATE, O_DICTFILE };
+enum { O_TRACT, O_GLOTTAL, O_VOICING, O_STYLE, O_TONE, O_PERTURB, O_VFACTOR, O_F0UP, O_F0DOWN, O_ARTICEFF, O_ARTICSPD, O_AVBIAS, O_AHBIAS, O_AFBIAS, O_AVSPEED, O_AHSPEED, O_AFSPEED, O_F1BIAS, O_F2BIAS, O_F3BIAS, O_B1BIAS, O_B2BIAS, O_B3BIAS, O_F4, O_B4, O_F5, O_B5, O_OCTAVE, O_MODE, O_PAUSES, O_PHONEMES, O_RAW, O_RATE, O_RELEASE, O_DICTFILE };
 SdmOption sdm_options[] = {
     { "VocalTract", "the size of the vocal tract", 0, 3, SDM_OWN, tract, 0, SDM_OWN },
     { "Glottal", "the sound of the vocal folds", 0, 8, SDM_OWN, glottal, 0, SDM_OWN },
@@ -72,28 +95,36 @@ SdmOption sdm_options[] = {
     SDM_NUMBER("Octave", "how many octaves the notes of a song written with EmbeddedCommands are moved", -4, 4, SDM_OWN),
     SDM_WORDS("SpeakMode", "whether text is read naturally or a word at a time", mode, 1, 0),
     SDM_YES_NO("ShortPauses", "whether the pauses at punctuation are short", 0),
+    SDM_YES_NO("Phonemes", "whether text is read as SoftVoice phonemes, and not as English", 0),
     SDM_YES_NO("EmbeddedCommands", "whether the engine's own commands in a text, such as {{pitch 90}}, are obeyed", 0),
     SDM_WORDS("SampleRate", "the engine's sample rate", rates, 1, 0),
-    SDM_NAMED_FILE("Dictionary", "a SoftVoice user dictionary; only some builds of the engine read one", dict_file),
+    SDM_WORDS("Release", "which of the original releases speaks; they pronounce some words differently", release, 3, 1),
+    SDM_NAMED_FILE("Dictionary", "a SoftVoice user dictionary; only the release october1995 reads one", dict_file),
     SDM_END };
 #define OPT(o) (sdm_options[o].value)
 int sdm_rate(void) { return OPT(O_RATE) ? SVD_SAMPLE_RATE_8K : SVD_SAMPLE_RATE; }
 int sdm_open(const char *dir, char *err, int size)
 {
     (void)dir;
-    h = svd_open();
+    h = sv.svd_open();
     if (!h) snprintf(err, (size_t)size, "SoftVoice did not start");
     return h ? 0 : -1;
 }
 static int within(double v, int lo, int hi) { return v < lo ? lo : v > hi ? hi : (int)(v + 0.5); }
 void sdm_configure(void)
 {
-    svd_set_param(h, SVD_PARAM_SAMPLE_RATE, sdm_rate());
-    svd_set_param(h, SVD_PARAM_SPEAKMODE, OPT(O_MODE) ? SVD_SPEAK_WORD : SVD_SPEAK_NATURAL);
-    svd_unload_user_dictionary(h);
+    static SvdVoice *opened[4];          /* each stays open: the other thread may be stopping it */
+    int r = OPT(O_RELEASE);
+    opened[now] = h;
+    if (!opened[r]) opened[r] = releases[r].svd_open();
+    if (opened[r]) { now = r; h = opened[r]; }
+    else fprintf(stderr, "sd_softvoice: that release did not start\n");
+    sv.svd_set_param(h, SVD_PARAM_SAMPLE_RATE, sdm_rate());
+    sv.svd_set_param(h, SVD_PARAM_SPEAKMODE, OPT(O_MODE) ? SVD_SPEAK_WORD : SVD_SPEAK_NATURAL);
+    sv.svd_unload_user_dictionary(h);
     if (*dict_file) {
-        int rc = svd_load_user_dictionary(h, dict_file);
-        if (rc) fprintf(stderr, "sd_softvoice: %s: %s\n", dict_file, svd_error_text(rc));
+        int rc = sv.svd_load_user_dictionary(h, dict_file);
+        if (rc) fprintf(stderr, "sd_softvoice: %s: %s\n", dict_file, sv.svd_error_text(rc));
     }
 }
 static const struct { int option; size_t at; } fields[] = {      /* O_VOICING to O_OCTAVE in the engine's own block */
@@ -134,8 +165,8 @@ int sdm_speak(const char *text, const SdmParams *p, const int *offs, const int *
     char *s, *c;
     int *o = NULL, rc, r;
     /* Each personality has a rate, pitch and pitch range of its own, which 50 keeps. */
-    svd_set_personality(h, p->voice);
-    svd_get_voice_info(h, SVD_VOICE_CURRENT, &v, SVD_VOICEINFO_SIZE);
+    sv.svd_set_personality(h, p->voice);
+    sv.svd_get_voice_info(h, SVD_VOICE_CURRENT, &v, SVD_VOICEINFO_SIZE);
     for (i = 0; i < sizeof fields / sizeof *fields; i++)
         if (OPT(fields[i].option) != SDM_OWN) {
             short x = (short)OPT(fields[i].option);
@@ -145,8 +176,8 @@ int sdm_speak(const char *text, const SdmParams *p, const int *offs, const int *
     v.pitch = (short)within(v.pitch * pow(2, (p->pitch - 50) / 30.0), 10, 2000);
     r = p->range;
     v.f0range = (short)within(r <= 50 ? v.f0range * r / 50.0 : v.f0range + (300 - v.f0range) * (r - 50) / 50.0, 0, 500);
-    rc = svd_set_voice_info(h, &v, SVD_VOICEINFO_SIZE);
-    if (rc) fprintf(stderr, "sd_softvoice: %s\n", svd_error_text(rc));
+    rc = sv.svd_set_voice_info(h, &v, SVD_VOICEINFO_SIZE);
+    if (rc) fprintf(stderr, "sd_softvoice: %s\n", sv.svd_error_text(rc));
 
     s = (char *)malloc(skip + strlen(text) + 1);
     if (n) o = (int *)malloc((size_t)n * sizeof *o);
@@ -158,9 +189,9 @@ int sdm_speak(const char *text, const SdmParams *p, const int *offs, const int *
         else if (*c == '}') *c = ')';
     }
     for (rc = 0; rc < n; rc++) o[rc] = offs[rc] + (int)skip;
-    rc = svd_speak_marked(h, s, SVD_TRIM, p->volume, sdm_out, NULL, o, ids, n);
+    rc = sv.svd_speak_marked(h, s, SVD_TRIM | (OPT(O_PHONEMES) ? SVD_PHONEMES : 0), p->volume, sdm_out, NULL, o, ids, n);
     free(s);
     free(o);
     return rc;
 }
-void sdm_abort(void) { if (h) svd_abort(h); }
+void sdm_abort(void) { if (h) sv.svd_abort(h); }
