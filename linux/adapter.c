@@ -14,6 +14,7 @@ const int sdm_charset = SDM_CP1252;
 const int sdm_max_chunk = 1000;
 const int sdm_gap_ms = 120;
 const int sdm_cut_at_marks = 0;
+const char *const sdm_names = "";
 static SvdVoice *h;
 
 const SdmVoice *sdm_voices(int *n)
@@ -68,7 +69,7 @@ SdmOption sdm_options[] = {
     SDM_NUMBER("B4", "the fourth formant's bandwidth, in hertz", 10, 5000, SDM_OWN),
     SDM_NUMBER("F5", "the fifth formant, in hertz", 500, 5500, SDM_OWN),
     SDM_NUMBER("B5", "the fifth formant's bandwidth, in hertz", 10, 5000, SDM_OWN),
-    SDM_NUMBER("Octave", "how many octaves sung notes are moved", -4, 4, SDM_OWN),
+    SDM_NUMBER("Octave", "how many octaves the notes of a song written with EmbeddedCommands are moved", -4, 4, SDM_OWN),
     SDM_WORDS("SpeakMode", "whether text is read naturally or a word at a time", mode, 1, 0),
     SDM_YES_NO("ShortPauses", "whether the pauses at punctuation are short", 0),
     SDM_YES_NO("EmbeddedCommands", "whether the engine's own commands in a text, such as {{pitch 90}}, are obeyed", 0),
@@ -152,8 +153,10 @@ int sdm_speak(const char *text, const SdmParams *p, const int *offs, const int *
     if (!s || (n && !o)) { free(s); free(o); return -1; }
     memcpy(s, pauses, skip);
     strcpy(s + skip, text);
-    if (!OPT(O_RAW))                     /* "{{" starts the engine's commands, and this is someone's text */
-        for (c = s + skip; *c; c++) if (*c == '{') *c = '('; else if (*c == '}') *c = ')';
+    for (c = s + skip; *c && !OPT(O_RAW); c++) {    /* "{{" starts the engine's commands, and this is someone's text */
+        if (*c == '{') *c = '(';
+        else if (*c == '}') *c = ')';
+    }
     for (rc = 0; rc < n; rc++) o[rc] = offs[rc] + (int)skip;
     rc = svd_speak_marked(h, s, SVD_TRIM, p->volume, sdm_out, NULL, o, ids, n);
     free(s);
