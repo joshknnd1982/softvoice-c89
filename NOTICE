@@ -1,0 +1,11 @@
+The code in this repository is by Josh Kennedy and is under the MIT License, in the
+file LICENSE.
+
+That license does not cover what comes from others:
+
+- The rule dictionary and the numeric tables. They come from the DLLs of
+  SoftVoice, Inc.
+- Microsoft's header files in sapi/sapi4 and sapi/sapi5.
+- Texts by other people among the test texts. They stay under their own terms.
+
+Programs and libraries built from this repository hold both the code and that data.
